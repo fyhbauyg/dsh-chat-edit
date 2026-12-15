@@ -1,0 +1,22 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-and-client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install runtime dependency
+        run: npm install --omit=dev --ignore-scripts --no-audit --no-fund --no-package-lock --legacy-peer-deps
+      - name: Run unit and client-contract tests
+        run: node --test test/unit.test.mjs test/client.test.mjs
